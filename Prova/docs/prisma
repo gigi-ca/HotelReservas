@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Quartos {
+  id     Int    @id @default(autoincrement())
+  numero String
+  tipo   String
+
+  reservas Reservas[]
+}
+
+model Reservas {
+  id           Int      @id @default(autoincrement())
+  hospede      String
+  data_entrada DateTime @default(now())
+  data_saida   DateTime
+  quarto       Quartos  @relation(fields: [quarto_id], references: [id])
+  quarto_id    Int
+}
